@@ -2,14 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Basic Computer Classes - Student Survey</title>
-  <!-- Link external CSS file -->
-  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Background and overall layout */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Form container */
+    .survey-form {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Heading */
+    .survey-form h2 {
+      text-align: center;
+      color: #2193b0;
+      margin-bottom: 20px;
+    }
+
+    /* Labels */
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Inputs, selects, textarea */
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    /* Checkboxes inline */
+    .checkbox-group {
+      margin-bottom: 15px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 6px;
+    }
+
+    /* Submit button */
+    button {
+      background: #2193b0;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #17667e;
+    }
+  </style>
 </head>
 <body>
-
-  <form class="survey-form" action="/submit" method="post">
+  <form class="survey-form">
     <h2>Student Survey Form</h2>
 
     <label for="name">Full Name:</label>
@@ -28,19 +99,20 @@
     </select>
 
     <label>Which topics did you find most useful?</label>
-    <input type="checkbox" name="topics" value="ms-office"> MS Office<br>
-    <input type="checkbox" name="topics" value="internet"> Internet Basics<br>
-    <input type="checkbox" name="topics" value="typing"> Typing Skills<br>
-    <input type="checkbox" name="topics" value="others"> Others<br><br>
+    <div class="checkbox-group">
+      <input type="checkbox" name="topics" value="ms-office"> MS Office <br>
+      <input type="checkbox" name="topics" value="internet"> Internet Basics <br>
+      <input type="checkbox" name="topics" value="typing"> Typing Skills <br>
+      <input type="checkbox" name="topics" value="others"> Others <br>
+    </div>
 
     <label for="experience">Share your experience:</label>
-    <textarea id="experience" name="experience" rows="4" required></textarea>
+    <textarea id="experience" name="experience" rows="3"></textarea>
 
     <label for="suggestions">Any suggestions for improvement?</label>
     <textarea id="suggestions" name="suggestions" rows="3"></textarea>
 
     <button type="submit">Submit Survey</button>
   </form>
-
 </body>
 </html>
